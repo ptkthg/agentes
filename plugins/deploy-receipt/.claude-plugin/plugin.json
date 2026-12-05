@@ -1,0 +1,12 @@
+{
+  "name": "deploy-receipt",
+  "description": "Recibo de Deploy: confere se a imagem rodando em cada VPS (Docker Compose) é a mesma que o pipeline analisou e aprovou, via SSH somente leitura; o código decide e o Claude explica.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ptkthg",
+    "url": "https://github.com/ptkthg"
+  },
+  "homepage": "https://github.com/ptkthg/deploy-receipt",
+  "repository": "https://github.com/ptkthg/deploy-receipt",
+  "keywords": ["devsecops", "supply-chain", "docker", "deploy", "attestation"]
+}

@@ -4,6 +4,24 @@ Coleção dos agentes de IA que eu crio, organizados por categoria. Cada agente 
 
 **Regra que todos seguem:** o código decide, a IA explica. Quem dá o veredito é código determinístico e testado; o modelo de IA recebe o resultado pronto e explica em linguagem simples. Ele não tem acesso de escrita a nada e não muda resultado.
 
+## Instalar
+
+**Claude Code** (instala direto da coleção):
+
+```
+/plugin install deploy-receipt --marketplace ptkthg/agentes
+```
+
+Em versões mais antigas do Claude Code, use dois passos: `/plugin marketplace add ptkthg/agentes` e depois `/plugin install deploy-receipt@agentes`.
+
+Depois é só pedir em linguagem natural ("confere se o que roda nas VPS é o que o CI aprovou") ou chamar `/deploy-receipt:recibo-deploy`.
+
+**Codex:** clone o repositório do agente e abra o Codex na pasta. A skill fica em `.agents/skills/` e é carregada automaticamente.
+
+```bash
+git clone https://github.com/ptkthg/deploy-receipt && cd deploy-receipt && codex
+```
+
 ## Categorias
 
 | Categoria | O que entra aqui |
@@ -37,9 +55,10 @@ _Nenhum agente publicado ainda._
 
 ## Como adicionar um agente
 
-1. Criar o repositório do agente com o [modelo de README](MODELO-README.md).
-2. Adicionar uma linha na tabela da categoria certa (ou criar a categoria).
-3. Atualizar a seção "Agentes" no [README do perfil](https://github.com/ptkthg/ptkthg).
+1. Criar o repositório do agente com o [modelo de README](MODELO-README.md) e a skill em `.agents/skills/`.
+2. Criar o plugin em `plugins/<agente>/` (com `.claude-plugin/plugin.json` e `skills/`) e registrá-lo em `.claude-plugin/marketplace.json`. Validar com `claude plugin validate .`.
+3. Adicionar uma linha na tabela da categoria certa (ou criar a categoria).
+4. Atualizar a seção "Agentes" no [README do perfil](https://github.com/ptkthg/ptkthg).
 
 Checklist mínimo para entrar no índice:
 

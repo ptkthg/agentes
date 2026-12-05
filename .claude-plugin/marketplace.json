@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentes",
+  "description": "Agentes de IA de ptkthg por categoria (DevSecOps, Blue Team, DFIR, GRC): o código decide, a IA explica.",
+  "owner": {
+    "name": "ptkthg",
+    "url": "https://github.com/ptkthg"
+  },
+  "plugins": [
+    {
+      "name": "deploy-receipt",
+      "description": "DevSecOps · Recibo de Deploy: a imagem rodando na VPS é a mesma que o pipeline aprovou?",
+      "version": "0.1.0",
+      "author": { "name": "ptkthg" },
+      "source": "./plugins/deploy-receipt",
+      "category": "security",
+      "homepage": "https://github.com/ptkthg/deploy-receipt"
+    }
+  ]
+}
