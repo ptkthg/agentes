@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+test('Git worktree commits preserve source; conflicting merge stays inspectable',async()=>{
+ const module=await import('../git.mjs').catch(()=>({}));assert.equal(typeof module.GitWorkspace,'function');
+ const root=await mkdtemp(join(tmpdir(),'intermesh-git-')),repo=join(root,'repo');await mkdir(repo);
+ const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim();
+ git('init','-b','main');git('config','user.name','Intermesh Test');git('config','user.email','test@example.invalid');
+ await writeFile(join(repo,'file.txt'),'base\n');git('add','.');git('commit','-m','base');
+ const manager=new module.GitWorkspace({repo,root:join(root,'trees'),allowWrite:true});
+ const tree=await manager.create('change');await writeFile(join(tree,'file.txt'),'branch\n');await manager.commit('change','change',['file.txt']);
+ assert.equal(git('show','HEAD:file.txt'),'base');
+ await writeFile(join(repo,'file.txt'),'main\n');git('commit','-am','main change');
+ const result=await manager.merge('change','main');assert.equal(result.clean,false);assert.deepEqual(result.conflicts,['file.txt']);
+ await assert.rejects(manager.create('../escape'));
+ await assert.rejects(new module.GitWorkspace({repo,root:join(root,'other')}).create('denied'),/denied/);
+});
