@@ -1,0 +1,1 @@
+{"name":"intermesh","version":"0.2.0","type":"module","private":true,"engines":{"node":">=24"},"bin":{"intermesh":"./cli.mjs"},"scripts":{"test":"node --test test/*.test.mjs","start":"node cli.mjs serve","check":"node --check core.mjs && node --check cli.mjs","load":"node load.mjs","release:check":"node release-check.mjs"}}
