@@ -1,7 +1,0 @@
-*.db
-*.db-shm
-*.db-wal
-config.json
-node_modules/
-*.owner
-*.pem
