@@ -53,6 +53,12 @@ _Nenhum agente publicado ainda._
 
 ---
 
+## Infraestrutura para agentes
+
+| Projeto | O que faz | Status |
+|---|---|---|
+| [InterMesh](intermesh/) | Conecta agentes de IA como pares via HTTP/A2A e MCP. | Alpha |
+
 ## Como adicionar um agente
 
 1. Criar o repositório do agente com o [modelo de README](MODELO-README.md) e a skill em `.agents/skills/`.
